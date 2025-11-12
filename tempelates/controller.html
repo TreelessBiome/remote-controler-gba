@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  button {
+    width: 70px; height: 70px; font-size: 20px; margin: 5px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: 5px;
+  }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <button onclick="press('Up')">↑</button>
+    <button onclick="press('Left')">←</button>
+    <button onclick="press('Right')">→</button>
+    <button onclick="press('Down')">↓</button>
+    <button onclick="press('z')">A</button>
+    <button onclick="press('x')">B</button>
+    <button onclick="press('Return')">Start</button>
+  </div>
+
+<script>
+function press(key) {
+  fetch(`/press/${key}`, { method: 'POST' });
+}
+</script>
+</body>
+</html>
